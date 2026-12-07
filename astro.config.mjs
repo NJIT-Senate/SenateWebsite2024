@@ -167,6 +167,9 @@ export default defineConfig({
     ssr: {
       noExternal: ['execa', 'is-stream', 'npm-run-path'],
     },
+    build: {
+      sourcemap: false,
+    }
   },  
   site: 'https://njitsenate.org/',
   // base: 'SenateWebsite2024',

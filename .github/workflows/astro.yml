@@ -49,8 +49,17 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
         working-directory: ${{ env.BUILD_PATH }}
+      - name: Cache Astro build
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.BUILD_PATH }}/node_modules/.astro
+          key: ${{ runner.os }}-astro-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-astro-${{ hashFiles('**/pnpm-lock.yaml') }}-
+            ${{ runner.os }}-astro-
+
       - name: Build with Astro
         run: pnpm astro build \
           --site "${{ steps.pages.outputs.origin }}" \
